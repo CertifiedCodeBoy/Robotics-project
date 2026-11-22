@@ -64,7 +64,10 @@ def main():
         webm = os.path.join(MEDIA, name + ".webm")
         # Scrub-friendly VP9 (keyframe every 8), alpha kept when the PNGs have it.
         ff = [a.ffmpeg, "-y", "-framerate", "24", "-i", os.path.join(out, "%04d.png"),
-              "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "30",
+              # Tag and convert as BT.709 so browsers show the true colours (untagged VP9 looks faded).
+              "-vf", "scale=out_color_matrix=bt709:out_range=tv",
+              "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+              "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "24",
               "-g", "8", "-row-mt", "1", "-an", webm]
         subprocess.run(ff, check=False)
         print(f"--> {webm}", flush=True)
