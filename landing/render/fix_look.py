@@ -42,7 +42,7 @@ if __name__ == "__main__":
         bpy.ops.wm.save_mainfile()
 
 
-def look_pass(scene, world_scale=0.4, light_size=0.45, light_gain=0.38):
+def look_pass(scene, world_scale=0.4, light_size=0.45, light_gain=0.6):
     """Render-time look for the hands: fine surface grain (procedural bump), deeper contact shadows,
     a matte black Ability shell, smaller/stronger key lights and a dimmer environment.
     Applied by setup_render.py; it only touches materials that use a hand ORM texture."""
