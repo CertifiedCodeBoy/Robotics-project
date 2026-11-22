@@ -1,0 +1,17 @@
+# Blender backups and render output
+*.blend1
+*.blend2
+landing/render/frames/
+landing/studio/frames/
+__pycache__/
+*.pyc
+# Not part of this talk
+presentation/
+paper-flight/
+# Only the hand models the build scripts need are kept from external/
+external/*
+!external/menagerie/
+!external/menagerie_leap/
+# Local tool state
+graphify-out/cache/
+.claude/settings.local.json
