@@ -140,12 +140,16 @@ def material(name, spec, orm):
     ao.data_type = "RGBA"
     ao.blend_type = "MULTIPLY"
     ao.inputs["Factor"].default_value = 0.85
-    ao.inputs["A"].default_value = (*spec["color"], 1)
+    # Use the COLOUR sockets: inputs["A"] would pick the float one (that bug made every hand grey).
+    ao_a = next(s for s in ao.inputs if s.identifier == "A_Color")
+    ao_b = next(s for s in ao.inputs if s.identifier == "B_Color")
+    ao_out = next(s for s in ao.outputs if s.identifier == "Result_Color")
+    ao_a.default_value = (*spec["color"], 1)
     nt.links.new(tex.outputs["Color"], sep.inputs["Color"])
     nt.links.new(sep.outputs["Green"], mul.inputs[0])
     nt.links.new(mul.outputs["Value"], bsdf.inputs["Roughness"])
-    nt.links.new(sep.outputs["Red"], ao.inputs["B"])
-    nt.links.new(ao.outputs["Result"], bsdf.inputs["Base Color"])
+    nt.links.new(sep.outputs["Red"], ao_b)
+    nt.links.new(ao_out, bsdf.inputs["Base Color"])
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     return m
 
