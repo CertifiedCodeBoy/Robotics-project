@@ -71,12 +71,24 @@ def look_pass(scene, world_scale=0.4, light_size=0.45, light_gain=0.6):
         for n in nt.nodes:
             if n.type == "MIX" and n.blend_type == "MULTIPLY":
                 n.inputs["Factor"].default_value = 1.0
-        # Matte black anodised Ability shell instead of a glossy coat that greys it out.
+        # Premium black for the Ability Hand: piano-black lacquered shell, dark anodised metal for the
+        # wrist/inner parts, matte black rubber tips. (Matte grey-black read as cheap and washed out.)
         if name.startswith("ability"):
-            bsdf.inputs["Coat Weight"].default_value = min(bsdf.inputs["Coat Weight"].default_value, .15)
-            for n in nt.nodes:
-                if n.type == "MATH" and n.operation == "MULTIPLY":
-                    n.inputs[1].default_value = max(n.inputs[1].default_value, .62)
+            mix_a = next((sk for n in nt.nodes if n.type == "MIX" for sk in n.inputs if sk.identifier == "A_Color"), None)
+            rough = next((n for n in nt.nodes if n.type == "MATH" and n.operation == "MULTIPLY"), None)
+            if "shell" in name:
+                base, metal, r, coat, coat_r = (.005, .0055, .007, 1), 0.0, .32, 1.0, .05
+            elif "dark" in name:
+                base, metal, r, coat, coat_r = (.008, .0085, .01, 1), .15, .45, .6, .15
+            else:                                   # rubber
+                base, metal, r, coat, coat_r = (.003, .003, .0035, 1), 0.0, .5, .35, .3
+            if mix_a:
+                mix_a.default_value = base
+            bsdf.inputs["Metallic"].default_value = metal
+            bsdf.inputs["Coat Weight"].default_value = coat
+            bsdf.inputs["Coat Roughness"].default_value = coat_r
+            if rough:
+                rough.inputs[1].default_value = r
         m["_look"] = True
         done += 1
     if scene.world and scene.world.node_tree and not scene.world.get("_look"):
