@@ -16,9 +16,9 @@ You are helping render the Blender animations for a university talk tomorrow. Ev
 
 ## 2. Quick test first (2 minutes)
 
-Render one short scene at half size to make sure everything works:
+Render one short scene quickly to make sure everything works:
 ```
-python landing/render/render_all.py --blender "<path to blender.exe>" --only "Proof 3" --percent 50 --samples 16
+python landing/render/render_all.py --blender "<path to blender.exe>" --only "Proof 3" --samples 16
 ```
 Expected: PNG frames in `landing/render/frames/12-proof3/` and `landing/site/media/12-proof3.webm`. Open the WebM to confirm it plays and shows a paper page with two robot hands.
 
@@ -27,10 +27,10 @@ Expected: PNG frames in `landing/render/frames/12-proof3/` and `landing/site/med
 ```
 python landing/render/render_all.py --blender "<path to blender.exe>"
 ```
-- Renders all 13 scenes in talk order at 1920x1080, EEVEE, 64 samples, then encodes each to VP9 WebM in `landing/site/media/`.
+- Renders all 13 scenes in talk order at **1280x720** (the chosen size), EEVEE, 64 samples, with the approved look applied automatically (`landing/render/fix_look.py`), then encodes each to VP9 WebM in `landing/site/media/`.
 - **Resumable:** if it stops or the PC restarts, run the same command again; finished frames are skipped.
 - To redo one scene: `--only "The 67"` (blend name without `.blend`). Several: `--only "Ring" "Round 1"`.
-- If time is short: `--percent 67 --samples 32` (1280x720) is acceptable.
+- If time is short: `--samples 32` is acceptable. Do not change the resolution unless the user asks (`--percent 100` = 1080p).
 - Rough size: about 4,000 to 5,000 frames in total. Watch the first scene's speed per frame and tell the user the estimated finish time.
 
 Scenes (file -> output):
@@ -72,7 +72,7 @@ Notes:
 ## 5. If something fails
 
 - "Blender failed on X": rerun with `--only "X"` and read the error. Most likely a wrong Blender path or version.
-- Out of GPU memory: add `--percent 67`.
+- Out of GPU memory: add `--samples 32`; if it still fails, `--percent 50`.
 - Do not edit the `.blend` files or the build scripts (`build_*.py`); report the problem to the user instead.
 
 ## 6. The website (for whoever presents)

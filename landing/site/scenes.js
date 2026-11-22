@@ -2,17 +2,18 @@
    video: file in media/ (written by landing/render/render_all.py). Missing -> a placeholder runs on the same clock.
    frames: length at 24 fps (used when the video is missing, and for the end hold).
    field: page colour behind the video (shows through transparent renders).
+   back: put the text BEHIND the video (only for transparent renders, so the hands pass in front of it).
    cues: [startSec, endSec|null, html, class]. Times are seconds into the video (frame / 24).
    Numbers below are from the paper (see docs/talk-script.md "Accuracy guardrails"). */
 const F = (frame) => (frame - 1) / 24;
 
 window.TALK = [
-  { id: "hero", act: "Act 1", who: "A", title: "Opening shot", video: "01-hero.webm", frames: 168, field: "cobalt",
+  { id: "hero", act: "Act 1", who: "A", title: "Opening shot", video: "01-hero.webm", frames: 168, field: "cobalt", back: true,
     cues: [
       [F(20), null, `<h1 class="mega type">CAN ONE HAND<br>TEACH ANOTHER?</h1>`, "center"],
       [F(80), null, `<p class="paper"><b>Scaling Cross-Embodiment World Models for Dexterous Manipulation</b><br>Zihao He, Bo Ai and colleagues · UC San Diego, Shanghai Jiao Tong, Stanford, Harvard</p>`, "bottom"],
     ] },
-  { id: "corners", act: "Act 1", who: "A", title: "The corners", video: "02-corners.webm", frames: 144, field: "split",
+  { id: "corners", act: "Act 1", who: "A", title: "The corners", video: "02-corners.webm", frames: 144, field: "split", back: true,
     cues: [
       [F(10), null, `<div class="corner red"><span class="tag">RED CORNER</span><h2>ABILITY HAND</h2><p>PSYONIC</p><p class="stat"><b>6</b> DoF</p></div>`, "left"],
       [F(40), null, `<div class="corner blue"><span class="tag">BLUE CORNER</span><h2>XHAND</h2><p>ROBOT ERA</p><p class="stat"><b>12</b> DoF</p></div>`, "right"],
@@ -83,7 +84,7 @@ window.TALK = [
       [F(150), null, `<div class="draw">DRAW</div>`, "center"],
       [F(165), null, `<div class="note">One model, two bodies</div>`, "bottom"],
     ] },
-  { id: "handoff", act: "Act 4", who: "C", title: "Handoff to the demo", video: "01-hero.webm", frames: 168, field: "cobalt",
+  { id: "handoff", act: "Act 4", who: "C", title: "Handoff to the demo", video: "01-hero.webm", frames: 168, field: "cobalt", back: true,
     cues: [
       [F(30), null, `<h1 class="mega">IT'S NOT THE JOINTS.<br>IT'S THE PHYSICS.</h1>`, "center"],
       [F(110), null, `<div class="chip light">OVER TO THE DEMO →</div>`, "bottom"],

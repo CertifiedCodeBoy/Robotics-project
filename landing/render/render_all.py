@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--blender", required=True)
     ap.add_argument("--ffmpeg", default=shutil.which("ffmpeg") or "ffmpeg")
     ap.add_argument("--only", nargs="*", help="blend names (without .blend) to render")
-    ap.add_argument("--percent", type=int, default=100, help="resolution percentage of 1920x1080")
+    ap.add_argument("--percent", type=int, default=67, help="resolution percentage of 1920x1080 (67 = 1280x720, the chosen size)")
     ap.add_argument("--samples", type=int, default=64, help="EEVEE render samples")
     ap.add_argument("--skip-webm", action="store_true")
     a = ap.parse_args()

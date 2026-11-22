@@ -21,6 +21,7 @@
     i = Math.max(0, Math.min(S.length - 1, n));
     const sc = S[i];
     stage.dataset.field = sc.field || "neutral";
+    stage.classList.toggle("text-back", !!sc.back);
     document.getElementById("hud-act").textContent = sc.act;
     document.getElementById("hud-title").textContent = `${i + 1}/${S.length} · ${sc.title}`;
     document.getElementById("hud-who").textContent = `Presenter ${sc.who}`;
@@ -50,6 +51,7 @@
     vid.load();
     vid.hidden = true;
     fake = { t0: performance.now(), at: 0, dur: sc.frames / 24 };
+    stage.classList.remove("text-back");          // no picture yet: keep the text readable
     if (sc.video) {
       ph.hidden = false;
       document.getElementById("ph-name").textContent = sc.title;

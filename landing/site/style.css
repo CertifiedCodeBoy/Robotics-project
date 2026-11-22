@@ -4,9 +4,10 @@
   --red: #C8191B;
   --neutral: #F4F5F7;
   --ink: #0E1116;
-  --display: "Anton", "Bebas Neue", Impact, "Arial Narrow Bold", sans-serif;
+  --display: "League Gothic", "Anton", "Bebas Neue", Impact, "Arial Narrow Bold", sans-serif;
   --body: "Inter", "Segoe UI", system-ui, sans-serif;
 }
+[hidden] { display: none !important; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: var(--ink); color: var(--ink); font-family: var(--body); overflow: hidden; }
 
@@ -14,7 +15,10 @@ html, body { height: 100%; background: var(--ink); color: var(--ink); font-famil
 #stage[data-field="cobalt"] { background: var(--cobalt); }
 #stage[data-field="neutral"] { background: var(--neutral); }
 #stage[data-field="split"] { background: linear-gradient(90deg, var(--red) 0 50%, var(--cobalt) 50% 100%); }
-#vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+/* Text behind the picture: transparent renders let the hands pass in front of the type. */
+#overlays { z-index: 2; }
+#stage.text-back #overlays { z-index: 0; }
 
 #placeholder { position: absolute; inset: 0; display: grid; place-items: center; }
 .ph-box { display: flex; flex-direction: column; align-items: center; gap: .6vh; padding: 3vh 4vw;
@@ -36,14 +40,14 @@ html, body { height: 100%; background: var(--ink); color: var(--ink); font-famil
 .cue.left.on, .cue.right.on { transform: translateY(-50%); }
 .cue.corner-br { right: 2vw; bottom: 2.5vh; }
 
-.mega { font-family: var(--display); font-weight: 400; color: #fff; font-size: 8.5vw; line-height: .92; letter-spacing: .01em;
+.mega { font-family: var(--display); font-weight: 400; color: #fff; font-size: 13vw; line-height: .86; letter-spacing: .015em;
   text-shadow: 0 .4vw 2vw rgba(0,0,0,.25); }
 .type { clip-path: inset(0 100% 0 0); }
 .cue.on .type { animation: typeon 1.6s steps(24) forwards; }
 @keyframes typeon { to { clip-path: inset(0 0 0 0); } }
 .paper { color: #fff; font-size: 1.35vw; line-height: 1.45; max-width: 70vw; opacity: .95; }
 
-.chip { font-family: var(--display); font-size: 2.3vw; letter-spacing: .04em; background: var(--ink); color: #fff;
+.chip { font-family: var(--display); font-size: 3vw; letter-spacing: .06em; background: var(--ink); color: #fff;
   padding: .6vh 1.4vw; border-radius: 6px; }
 .chip b { color: #8fb0ff; font-weight: 400; }
 .chip.red { background: var(--red); }
@@ -51,16 +55,16 @@ html, body { height: 100%; background: var(--ink); color: var(--ink); font-famil
 .chip.light { background: #fff; color: var(--cobalt); }
 .note { font-size: 1.15vw; font-weight: 600; background: rgba(255,255,255,.88); padding: .5vh 1vw; border-radius: 6px; }
 
-.round { font-family: var(--display); font-size: 13vw; color: var(--ink); letter-spacing: .02em; }
+.round { font-family: var(--display); font-size: 19vw; color: var(--ink); letter-spacing: .02em; }
 .stamp { font-family: var(--display); font-size: 9vw; color: var(--red); border: .6vw solid var(--red); padding: 0 2vw;
   transform: rotate(-8deg); opacity: .92; }
 
 .corner { color: #fff; }
 .corner .tag { font-weight: 800; letter-spacing: .2em; font-size: 1vw; opacity: .85; }
-.corner h2 { font-family: var(--display); font-weight: 400; font-size: 6vw; line-height: .95; }
+.corner h2 { font-family: var(--display); font-weight: 400; font-size: 8.5vw; line-height: .95; }
 .corner p { font-size: 1.4vw; font-weight: 600; }
 .corner .stat b { font-family: var(--display); font-weight: 400; font-size: 5vw; }
-.vs { font-family: var(--display); font-size: 12vw; color: #fff; text-shadow: 0 0 3vw rgba(0,0,0,.35); }
+.vs { font-family: var(--display); font-size: 18vw; color: #fff; text-shadow: 0 0 3vw rgba(0,0,0,.35); }
 
 .count { font-size: 1.6vw; font-weight: 600; background: #fff; padding: 1vh 1.2vw; border-radius: 8px; }
 .count b { font-family: var(--display); font-weight: 400; font-size: 5vw; display: block; line-height: 1; color: var(--cobalt); }
@@ -94,7 +98,7 @@ html, body { height: 100%; background: var(--ink); color: var(--ink); font-famil
 .track::after { content: ""; position: absolute; left: 50%; top: -.8vh; bottom: -.8vh; width: 2px; background: var(--ink); }
 .needle { position: absolute; top: -1.2vh; width: 1.2vw; height: 4.6vh; margin-left: -.6vw; left: 50%;
   background: var(--ink); border-radius: 4px; box-shadow: 0 0 0 3px #fff; }
-.draw { font-family: var(--display); font-size: 16vw; color: var(--ink); letter-spacing: .04em;
+.draw { font-family: var(--display); font-size: 24vw; color: var(--ink); letter-spacing: .04em;
   text-shadow: 0 0 2vw rgba(255,255,255,.9); animation: thump .5s ease-out; }
 @keyframes thump { from { transform: scale(1.5); opacity: 0; } to { transform: none; opacity: 1; } }
 
