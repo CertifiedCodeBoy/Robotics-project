@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "talk-site", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8765", "--directory", "landing/site"], "port": 8765 }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can One Hand Teach Another?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-field="cobalt">
+  <video id="vid" muted playsinline preload="auto"></video>
+  <div id="placeholder" hidden>
+    <div class="ph-box"><span class="ph-tag">RENDER PENDING</span><span id="ph-name"></span><span id="ph-file"></span></div>
+  </div>
+  <div id="overlays"></div>
+</main>
+
+<nav id="hud">
+  <span id="hud-act"></span>
+  <span id="hud-title"></span>
+  <span id="hud-who"></span>
+  <span id="hud-clock">00:00</span>
+  <div id="hud-dots"></div>
+</nav>
+
+<div id="help" hidden>
+  <h3>Keys</h3>
+  <p><b>→ / PageDown / click</b> next scene · <b>← / PageUp</b> previous · <b>Space</b> pause · <b>R</b> replay scene</p>
+  <p><b>F</b> fullscreen · <b>H</b> hide this bar · <b>T</b> reset talk clock · <b>1–9</b> jump to scene · <b>?</b> this help</p>
+</div>
+
+<script src="data/push.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

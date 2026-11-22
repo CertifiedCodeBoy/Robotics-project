@@ -74,3 +74,10 @@ Notes:
 - "Blender failed on X": rerun with `--only "X"` and read the error. Most likely a wrong Blender path or version.
 - Out of GPU memory: add `--percent 67`.
 - Do not edit the `.blend` files or the build scripts (`build_*.py`); report the problem to the user instead.
+
+## 6. The website (for whoever presents)
+
+The talk runs from `landing/site/index.html`. The rendered WebMs go in `landing/site/media/` with the names in the table above; until a video exists the page shows a "render pending" placeholder that runs on the same clock, so it can be tested any time.
+- Open it by double-clicking `landing/site/index.html` in Chrome or Edge (or run `python -m http.server 8765 --directory landing/site` and open http://localhost:8765).
+- Keys: **→ / PageDown / click** next scene (works with a presentation clicker), **←** previous, **Space** pause, **R** replay, **F** fullscreen, **H** hide the bottom bar, **T** reset the talk clock, **?** help. `?scene=10` in the URL jumps to a scene.
+- On-screen text and timings live in `landing/site/scenes.js`.
