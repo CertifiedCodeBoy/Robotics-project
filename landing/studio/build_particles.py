@@ -15,7 +15,7 @@ H.render_settings(scene, 1920, 1080, "particles")
 subjects = H.collection("Pushing task")
 random = np.random.default_rng(311)
 blue = H.flat_material("Hand particles - cobalt", (0.012, 0.09, 0.74, 1))
-graphite = H.flat_material("Box particles - graphite", (0.035, 0.043, 0.055, 1))
+graphite = H.flat_material("Box particles - silver", (0.68, 0.76, 0.88, 1))
 
 
 def sample_surface(objects, count):
@@ -95,6 +95,7 @@ H.lab_world(scene)
 # A near-white field keeps the point silhouettes legible during viewport playback.
 bpy.ops.mesh.primitive_plane_add(size=2, location=(0, .28, 0), rotation=(1.5707963, 0, 0))
 background = bpy.context.object
+background.hide_render = True
 background.name = "Poster field"
 field = H.flat_material("Neutral field", (.91, .91, .91, 1))
 background.data.materials.append(field)

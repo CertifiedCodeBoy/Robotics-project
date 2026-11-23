@@ -30,10 +30,10 @@ SCENES = [
     ("Share the Physics.blend", "07-particles", "3.1 particles"),
     ("Action and Prediction.blend", "08-action-prediction", "3.2-3.3 actions, DPI-Net, proof 2"),
     ("Training to the Ring.blend", "09-training-planning", "3.4-3.5 losses and planning"),
-    ("Six Hands.blend", "10-six-hands", "3.6 scaling"),
-    ("The 67.blend", "11-the-67", "3.7 sim vs human"),
+    ("Six Hands.blend", "10-six-hands", "3.6 scaling", 400),
+    ("The 67.blend", "11-the-67", "3.7 sim vs human", 292),
     ("Proof 3.blend", "12-proof3", "4.1 proof 3"),
-    ("Dap Push Draw.blend", "13-dap-push-draw", "4.3 dap, push, draw"),
+    ("Dap Push Draw.blend", "13-dap-push-draw", "4.3 fist bump and draw"),
 ]
 
 
@@ -42,34 +42,39 @@ def main():
     ap.add_argument("--blender", required=True)
     ap.add_argument("--ffmpeg", default=shutil.which("ffmpeg") or "ffmpeg")
     ap.add_argument("--only", nargs="*", help="blend names (without .blend) to render")
-    ap.add_argument("--percent", type=int, default=67, help="resolution percentage of 1920x1080 (67 = 1280x720, the chosen size)")
-    ap.add_argument("--samples", type=int, default=64, help="EEVEE render samples")
+    ap.add_argument("--percent", type=int, default=None, help="override exact 1280x720 with a percentage of 1920x1080")
+    ap.add_argument("--samples", type=int, default=48, help="EEVEE render samples (48 + ray-trace denoise is clean)")
     ap.add_argument("--skip-webm", action="store_true")
     a = ap.parse_args()
     os.makedirs(MEDIA, exist_ok=True)
-    for blend, name, label in SCENES:
+    for blend, name, label, *cap in SCENES:
         if a.only and blend[:-6] not in a.only:
             continue
-        out = os.path.join(FRAMES, name)
+        size = str(a.percent) if a.percent is not None else "720p"
+        profile = f"{size}-{a.samples}s-look{os.environ.get('LOOK', '1')}-trim{os.environ.get('TRIM', '1')}"
+        cache_name = "07-particles-transparent" if name == "07-particles" else name
+        out = os.path.join(FRAMES, profile, cache_name)
         os.makedirs(out, exist_ok=True)
         print(f"\n=== {label}: {blend} -> {out}", flush=True)
-        cmd = [a.blender, "-b", os.path.join(STUDIO, blend), "--python", SETUP, "-a", "--",
-               out, str(a.percent), str(a.samples)]
+        cmd = [a.blender, "-b", os.path.join(STUDIO, blend), *(["-S", "Corners split"] if name == "02-corners" else []), "--python-exit-code", "1", "--python", SETUP, "-a", "--",
+               out, size, str(a.samples), str(cap[0] if cap else 0)]
         r = subprocess.run(cmd, cwd=STUDIO)
         if r.returncode != 0:
-            print(f"!! Blender failed on {blend} (exit {r.returncode}); continuing", flush=True)
-            continue
+            print(f"!! Blender failed on {blend} (exit {r.returncode})", flush=True)
+            return 1
         if a.skip_webm:
             continue
         webm = os.path.join(MEDIA, name + ".webm")
         # Scrub-friendly VP9 (keyframe every 8), alpha kept when the PNGs have it.
-        ff = [a.ffmpeg, "-y", "-framerate", "24", "-i", os.path.join(out, "%04d.png"),
+        temp_webm = webm + ".partial.webm"
+        ff = [a.ffmpeg, "-y", *(["-stream_loop", "5"] if name == "02-corners" else []), "-framerate", "24", "-i", os.path.join(out, "%04d.png"),
               # Tag and convert as BT.709 so browsers show the true colours (untagged VP9 looks faded).
               "-vf", "scale=out_color_matrix=bt709:out_range=tv",
               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
               "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "24",
-              "-g", "8", "-row-mt", "1", "-an", webm]
-        subprocess.run(ff, check=False)
+              "-g", "8", "-row-mt", "1", "-an", temp_webm]
+        subprocess.run(ff, check=True)
+        os.replace(temp_webm, webm)
         print(f"--> {webm}", flush=True)
 
 

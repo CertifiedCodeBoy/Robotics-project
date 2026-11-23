@@ -27,11 +27,12 @@ Expected: PNG frames in `landing/render/frames/12-proof3/` and `landing/site/med
 ```
 python landing/render/render_all.py --blender "<path to blender.exe>"
 ```
-- Renders all 13 scenes in talk order at **1280x720** (the chosen size), EEVEE, 64 samples, with the approved look applied automatically (`landing/render/fix_look.py`), then encodes each to VP9 WebM in `landing/site/media/`.
+- Renders all 13 scenes in talk order at **1280x720** (the chosen size), EEVEE, 48 samples, with the approved look applied automatically (`landing/render/fix_look.py`), then encodes each to VP9 WebM in `landing/site/media/`.
+- The default canvas is exactly 1280×720. Frames are cached in `landing/render/frames/<size>-<samples>s-look<look>-trim<trim>/<scene>/` so changing samples or resolution starts a separate cache. Corners renders the two-camera split for one 24-frame cycle and repeats it six times when encoding the 144-frame video.
 - **Resumable:** if it stops or the PC restarts, run the same command again; finished frames are skipped.
 - To redo one scene: `--only "The 67"` (blend name without `.blend`). Several: `--only "Ring" "Round 1"`.
-- If time is short: `--samples 32` is acceptable. Do not change the resolution unless the user asks (`--percent 100` = 1080p).
-- Rough size: about 4,000 to 5,000 frames in total. Watch the first scene's speed per frame and tell the user the estimated finish time.
+- Static holds at the end of scenes are skipped automatically (the website holds the last frame). If time is short: `--samples 32` is acceptable. Do not change the resolution unless the user asks (`--percent 100` = 1080p).
+- Rough size: about 4,200 frames after trimming. Watch the first scene's speed per frame and tell the user the estimated finish time.
 
 Scenes (file -> output):
 
@@ -81,3 +82,4 @@ The talk runs from `landing/site/index.html`. The rendered WebMs go in `landing/
 - Open it by double-clicking `landing/site/index.html` in Chrome or Edge (or run `python -m http.server 8765 --directory landing/site` and open http://localhost:8765).
 - Keys: **→ / PageDown / click** next scene (works with a presentation clicker), **←** previous, **Space** pause, **R** replay, **F** fullscreen, **H** hide the bottom bar, **T** reset the talk clock, **?** help. `?scene=10` in the URL jumps to a scene.
 - On-screen text and timings live in `landing/site/scenes.js`.
+

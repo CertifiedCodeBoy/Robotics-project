@@ -9,11 +9,14 @@
   const hud = document.getElementById("hud");
   const dots = document.getElementById("hud-dots");
   let i = 0, cues = [], fake = null, meter = null, paused = false, talkStart = performance.now();
+  let pre = null, endedAt = null;   // pre-roll before the video; wall clock after a (trimmed) video ends
 
   S.forEach(() => dots.appendChild(document.createElement("i")));
 
   function now() {
+    if (pre) return (performance.now() - pre.t0) / 1000 - pre.d;
     if (fake) return paused ? fake.at : fake.at + (performance.now() - fake.t0) / 1000;
+    if (vid.ended && endedAt != null) return vid.duration + (performance.now() - endedAt) / 1000;
     return vid.currentTime;
   }
 
@@ -38,12 +41,15 @@
     if (sc.meter) meter = window[sc.meter] || null;      // data/push.js, exported from Dap Push Draw.blend
     paused = false;
     fake = null;
+    pre = null;
     ph.hidden = true;
     vid.hidden = false;
     if (!sc.video) return startFake(sc, "No video: HTML scene");
+    endedAt = null;
     vid.src = `media/${sc.video}`;
     vid.currentTime = 0;
-    vid.play().catch(() => {});
+    if (sc.delay) { vid.pause(); pre = { t0: performance.now(), d: sc.delay }; }
+    else { pre = null; vid.play().catch(() => {}); }
   }
 
   function startFake(sc, why) {
@@ -51,6 +57,7 @@
     vid.load();
     vid.hidden = true;
     fake = { t0: performance.now(), at: 0, dur: sc.frames / 24 };
+    if (pre) { fake.t0 = pre.t0 + pre.d * 1000; pre = null; }
     stage.classList.remove("text-back");          // no picture yet: keep the text readable
     if (sc.video) {
       ph.hidden = false;
@@ -59,9 +66,11 @@
     }
   }
 
+  vid.addEventListener("ended", () => { endedAt = performance.now(); });
   vid.addEventListener("error", () => { if (S[i].video && !fake) startFake(S[i]); });
 
   function tick() {
+    if (pre && !paused && performance.now() - pre.t0 >= pre.d * 1000) { pre = null; vid.play().catch(() => {}); }
     let t = now();
     if (fake && t > fake.dur) { t = fake.dur; fake.at = t; fake.t0 = performance.now(); }
     for (const c of cues) c.el.classList.toggle("on", t >= c.a && (c.b == null || t < c.b));

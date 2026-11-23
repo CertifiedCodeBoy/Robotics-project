@@ -14,6 +14,7 @@ html, body { height: 100%; background: var(--ink); color: var(--ink); font-famil
 #stage { position: fixed; inset: 0; display: grid; place-items: center; background: var(--neutral); transition: background .6s; cursor: none; }
 #stage[data-field="cobalt"] { background: var(--cobalt); }
 #stage[data-field="neutral"] { background: var(--neutral); }
+#stage[data-field="ring"] { background: radial-gradient(ellipse at 50% 68%, #243966 0%, #152547 52%, #0b152e 100%); }
 #stage[data-field="split"] { background: linear-gradient(90deg, var(--red) 0 50%, var(--cobalt) 50% 100%); }
 #vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
 /* Text behind the picture: transparent renders let the hands pass in front of the type. */
@@ -30,8 +31,13 @@ html, body { height: 100%; background: var(--ink); color: var(--ink); font-famil
 
 /* ---------- overlays ---------- */
 #overlays { position: absolute; inset: 0; pointer-events: none; }
-.cue { position: absolute; opacity: 0; transform: translateY(1.2vh); transition: opacity .45s ease, transform .45s ease; }
-.cue.on { opacity: 1; transform: none; }
+/* Broadcast-style reveal: a fast left-to-right wipe with a short blur-in (no sliding up). */
+.cue { position: absolute; opacity: 0; clip-path: inset(0 100% 0 0); filter: blur(6px);
+  transition: clip-path .55s cubic-bezier(.77, 0, .18, 1), opacity .2s linear, filter .45s ease-out; }
+.cue.on { opacity: 1; clip-path: inset(0 0 0 0); filter: none; }
+.cue.center, .cue.ticker-wrap { clip-path: none; }
+.cue.center { transform: scale(1.04); transition: opacity .5s ease, filter .6s ease-out, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.cue.center.on { transform: none; }
 .cue.center { inset: 0; display: grid; place-items: center; text-align: center; }
 .cue.top { top: 5vh; left: 0; right: 0; display: flex; justify-content: center; }
 .cue.bottom { bottom: 6vh; left: 0; right: 0; display: flex; justify-content: center; text-align: center; }
@@ -115,3 +121,50 @@ html, body { height: 100%; background: var(--ink); color: var(--ink); font-famil
 #help { position: fixed; top: 2vh; right: 2vw; background: rgba(14,17,22,.92); color: #fff; padding: 1.5vh 1.2vw; border-radius: 8px;
   font-size: .95vw; line-height: 1.6; max-width: 36vw; }
 #help h3 { font-family: var(--display); font-weight: 400; letter-spacing: .08em; }
+
+/* ---------- tale of the tape (corners), after the boxing-broadcast reference ---------- */
+#stage[data-field="arena"] {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(120, 150, 255, .28), transparent 55%),
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 28% 64%, #fff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 47% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 63% 71%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 78% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 88% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 36% 40%, #cfe0ff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 57% 48%, #cfe0ff 50%, transparent 51%),
+    linear-gradient(180deg, #07091a 0%, #0d1233 55%, #05060f 100%);
+}
+.cue.tape-top { top: 2.5vh; }
+.tape-names { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; text-align: center; }
+.chrome { font-family: var(--display); font-size: min(7.6vw, 14vh); line-height: .9; letter-spacing: .02em;
+  -webkit-text-stroke: .22vw rgba(0, 0, 0, .55); paint-order: stroke fill;
+  filter: drop-shadow(0 .35vw 0 rgba(0,0,0,.6)) drop-shadow(0 0 1.2vw rgba(0,0,0,.5)); }
+.chrome.warm { color: #f3b47a; background: linear-gradient(180deg, #fff6ea 0%, #f6c89b 38%, #c8191b 52%, #f0a061 70%, #ffe2c2 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.chrome.cool { color: #a9c4ff; background: linear-gradient(180deg, #ffffff 0%, #c9dbff 38%, #1E4FD8 52%, #8fb0ff 70%, #eef4ff 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.match-vs { font-family: var(--display); font-size: min(12vw, 19vh); line-height: 1; color: #f4f5f7; font-style: italic;
+  -webkit-text-stroke: .15vw #000; paint-order: stroke fill; }
+.cue.tape { left: 0; right: 0; display: flex; justify-content: center; }
+.cue.r1 { top: 63vh; } .cue.r2 { top: 70vh; } .cue.r3 { top: 77vh; } .cue.r4 { top: 84vh; }
+.tape-row { display: flex; align-items: center; }
+.tape-row .val, .tape-row .plate { font-family: var(--display); height: 6.5vh; display: grid; place-items: center;
+  -webkit-text-stroke: .1vw rgba(0,0,0,.6); paint-order: stroke fill; }
+.tape-row .val { width: 15vw; font-size: min(3.6vh, 2.8vw); color: #fff; white-space: nowrap; }
+.tape-row .val.cool { background: linear-gradient(180deg, #7aa2ff, #1E4FD8); clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
+  padding-left: 1.2vw; margin-right: -1.4vw; }
+.tape-row .val.warm { background: linear-gradient(180deg, #f6b26b, #c8191b); clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%);
+  padding-right: 1.2vw; margin-left: -1.4vw; }
+.tape-row .plate { position: relative; z-index: 1; width: 15vw; font-size: min(3.8vh, 2.9vw); color: #f4f5f7;
+  background: linear-gradient(180deg, #f7f8fb 0%, #a9afbd 45%, #5b6170 55%, #c9ced8 100%);
+  clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0 50%); }
+.tape-row .plate { color: #fff; -webkit-text-stroke: .14vw #1b1f2a; }
+.cue.ticker-wrap { left: 0; right: 0; bottom: 3.2vh; }
+.ticker { overflow: hidden; white-space: nowrap; background: rgba(0,0,0,.82); border-top: 2px solid #c8191b; border-bottom: 2px solid #1E4FD8; }
+.ticker span { display: inline-block; padding: .6vh 0; font-weight: 800; font-size: 1.5vw; letter-spacing: .06em; color: #fff;
+  animation: crawl 28s linear infinite; }
+@keyframes crawl { from { transform: translateX(10%); } to { transform: translateX(-60%); } }
+
+

@@ -106,3 +106,23 @@ def look_pass(scene, world_scale=0.4, light_size=0.45, light_gain=0.6):
                 o.data.energy *= light_gain
             o.data["_look"] = True
     return done
+
+
+def motion_end(scene, tail=6):
+    """Last frame where anything keyed still changes (objects, cameras, shape keys, shader values),
+    plus a short tail. Frames after that are an identical hold; the website holds the last frame."""
+    curves = []
+    for act in bpy.data.actions:
+        layers = getattr(act, "layers", None)
+        if layers:
+            for layer in layers:
+                for strip in layer.strips:
+                    for bag in strip.channelbags:
+                        curves += list(bag.fcurves)
+        elif getattr(act, "fcurves", None):
+            curves += list(act.fcurves)
+    start, end = scene.frame_start, scene.frame_end
+    for f in range(end, start, -1):
+        if any(abs(c.evaluate(f) - c.evaluate(f - 1)) > 1e-5 for c in curves):
+            return min(end, f + tail)
+    return end
