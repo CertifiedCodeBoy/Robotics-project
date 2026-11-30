@@ -15,3 +15,14 @@ external/*
 # Local tool state
 graphify-out/cache/
 .claude/settings.local.json
+# Local working notes, AI tooling and outtakes (kept on disk, not published)
+graphify-out/
+AGENTS.md
+CLAUDE.md
+.claude/
+landing/HANDOFF.md
+RENDER.md
+landing/studio/aside/
+landing/render/*.png
+landing/studio/assets/pegasus_logo_pose.blend
+landing/studio/bake_pegasus.py
